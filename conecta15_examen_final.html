@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta15 — Presentación Oficial del Prototipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0D1B3E;--navy2:#142254;--navy3:#1A2D6B;
+  --gold:#C8982A;--gold2:#E0B84A;--gold3:#F0D070;--gold-pale:#FDF5E0;
+  --cream:#FDFAF4;--white:#FFFFFF;
+  --ink:#0A1020;--muted:#5A6A8A;--light:#E8EDF8;
+  --border:rgba(13,27,62,0.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+/* ══════════════════════ HERO ══════════════════════ */
+.hero{
+  min-height:100vh;background:var(--navy);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:60px 40px;
+}
+.hero-stars{position:absolute;inset:0;overflow:hidden}
+.hero-star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{0%{opacity:0.1}100%{opacity:0.5}}
+.hero-ring{
+  position:absolute;border-radius:50%;border:1px solid rgba(200,152,42,0.12);
+  animation:pulse-ring 8s linear infinite;
+}
+@keyframes pulse-ring{0%{transform:scale(0.8);opacity:0}50%{opacity:1}100%{transform:scale(2);opacity:0}}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(200,152,42,0.4);border-radius:100px;
+  padding:8px 20px;font-size:0.72rem;font-weight:600;
+  letter-spacing:0.18em;text-transform:uppercase;color:var(--gold2);
+  margin-bottom:2rem;position:relative;z-index:2;
+}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--gold2);display:inline-block}
+
+.hero-logo-area{position:relative;z-index:2;text-align:center;margin-bottom:1.5rem}
+.hero-icon{
+  width:80px;height:80px;margin:0 auto 16px;
+  background:var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;animation:float 4s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.5rem,8vw,6.5rem);font-weight:900;
+  color:var(--white);line-height:0.95;letter-spacing:-0.03em;
+}
+.hero-title .gold{color:var(--gold2)}
+.hero-subtitle{
+  font-size:0.9rem;font-weight:400;color:rgba(255,255,255,0.45);
+  letter-spacing:0.25em;text-transform:uppercase;margin-top:10px;
+}
+
+.hero-desc{
+  position:relative;z-index:2;max-width:560px;text-align:center;
+  font-size:1.05rem;color:rgba(255,255,255,0.55);line-height:1.8;
+  margin:1.5rem auto 2.5rem;
+}
+
+.hero-pills{
+  display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+  position:relative;z-index:2;margin-bottom:3rem;
+}
+.hero-pill{
+  padding:10px 22px;border-radius:100px;font-size:0.82rem;font-weight:600;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.7);
+}
+.hero-pill.gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;
+  color:rgba(255,255,255,0.25);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;
+  animation:bob 2.5s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(200,152,42,0.4),transparent)}
+
+/* ══════════════════════ NAV ══════════════════════ */
+.sticky-nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(13,27,62,0.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(200,152,42,0.2);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:60px;
+}
+.snav-logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:#fff}
+.snav-logo span{color:var(--gold2)}
+.snav-links{display:flex;gap:4px}
+.snav-link{
+  padding:7px 16px;border-radius:8px;font-size:0.78rem;font-weight:500;
+  color:rgba(255,255,255,0.5);cursor:pointer;border:none;background:transparent;
+  transition:all 0.2s;text-decoration:none;
+}
+.snav-link:hover,.snav-link.active{color:#fff;background:rgba(200,152,42,0.15)}
+.snav-tag{font-size:0.7rem;padding:4px 14px;border-radius:100px;border:1px solid rgba(200,152,42,0.3);color:var(--gold2)}
+
+/* ══════════════════════ SECTIONS ══════════════════════ */
+.section{padding:100px 40px;max-width:1200px;margin:0 auto}
+.section-bg-light{background:var(--white);margin:0;max-width:none;padding:100px 40px}
+.section-bg-light .section-inner{max-width:1200px;margin:0 auto}
+.section-bg-dark{background:var(--navy);margin:0;max-width:none;padding:100px 40px;color:#fff}
+.section-bg-dark .section-inner{max-width:1200px;margin:0 auto}
+
+.eyebrow{
+  font-size:0.7rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold);display:flex;align-items:center;gap:10px;margin-bottom:14px;
+}
+.eyebrow::before{content:'';width:24px;height:2px;background:var(--gold);flex-shrink:0}
+
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:900;
+  line-height:1.05;margin-bottom:16px;
+}
+.section-desc{
+  font-size:1rem;line-height:1.85;color:var(--muted);max-width:520px;margin-bottom:48px;
+}
+.dark .section-desc{color:rgba(255,255,255,0.5)}
+.dark .section-title{color:#fff}
+.dark .eyebrow{color:var(--gold2)}
+
+/* ══════════════════════ 3D VIEWER ══════════════════════ */
+.viewer-wrapper{
+  position:relative;border-radius:24px;overflow:hidden;
+  background:#080F1E;
+  border:1px solid rgba(200,152,42,0.2);
+  box-shadow:0 40px 120px rgba(13,27,62,0.35);
+}
+#canvas3d{width:100%;height:580px;display:block;cursor:grab}
+#canvas3d:active{cursor:grabbing}
+
+.viewer-ui{position:absolute;inset:0;pointer-events:none}
+
+.v-title{position:absolute;top:28px;left:32px;pointer-events:none}
+.v-title h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#fff;line-height:1}
+.v-title h2 span{color:var(--gold2)}
+.v-title p{font-size:0.7rem;color:rgba(255,255,255,0.35);letter-spacing:0.15em;text-transform:uppercase;margin-top:6px}
+
+.v-controls{position:absolute;top:28px;right:28px;display:flex;flex-direction:column;gap:8px;pointer-events:all}
+.v-btn{
+  width:42px;height:42px;border-radius:12px;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.7);font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.v-btn:hover{background:rgba(200,152,42,0.25);border-color:rgba(200,152,42,0.5);color:#fff}
+.v-btn.on{background:rgba(200,152,42,0.2);border-color:rgba(200,152,42,0.4)}
+
+.v-views{position:absolute;bottom:70px;right:28px;display:flex;flex-direction:column;gap:6px;pointer-events:all}
+.v-view-btn{
+  padding:7px 14px;border-radius:8px;font-size:0.72rem;font-weight:600;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.55);cursor:pointer;transition:all 0.2s;
+}
+.v-view-btn:hover{background:rgba(200,152,42,0.2);border-color:rgba(200,152,42,0.4);color:#fff}
+
+.v-hint{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  background:rgba(8,15,30,0.75);border:1px solid rgba(200,152,42,0.2);
+  border-radius:100px;padding:8px 20px;
+  font-size:0.72rem;color:rgba(255,255,255,0.45);
+  pointer-events:none;white-space:nowrap;
+}
+
+.viewer-stats{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  border-top:1px solid rgba(200,152,42,0.15);
+}
+.vstat{
+  padding:20px;border-right:1px solid rgba(200,152,42,0.12);
+}
+.vstat:last-child{border-right:none}
+.vstat-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:6px}
+.vstat-val{font-size:1.1rem;font-weight:700;color:#fff}
+.vstat-sub{font-size:0.7rem;color:rgba(255,255,255,0.3);margin-top:3px}
+
+/* ══════════════════════ GALLERY ══════════════════════ */
+.gallery-mosaic{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:repeat(3,200px);
+  gap:4px;border-radius:20px;overflow:hidden;
+  margin-top:0;
+}
+.gitem{position:relative;overflow:hidden;cursor:pointer;background:#0D1B3E}
+.gitem canvas{width:100%;height:100%;display:block;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1)}
+.gitem:hover canvas{transform:scale(1.05)}
+.gitem::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,27,62,0.8) 0%,transparent 50%);
+  opacity:0;transition:opacity 0.3s;
+}
+.gitem:hover::after{opacity:1}
+.gcaption{
+  position:absolute;bottom:0;left:0;right:0;padding:16px;
+  opacity:0;transform:translateY(8px);transition:all 0.3s;z-index:2;
+}
+.gitem:hover .gcaption{opacity:1;transform:translateY(0)}
+.gcap-tag{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold2);margin-bottom:4px}
+.gcap-title{font-size:0.88rem;font-weight:600;color:#fff}
+
+.gi1{grid-column:span 5;grid-row:span 2}
+.gi2{grid-column:span 4;grid-row:span 1}
+.gi3{grid-column:span 3;grid-row:span 1}
+.gi4{grid-column:span 4;grid-row:span 1}
+.gi5{grid-column:span 3;grid-row:span 1}
+.gi6{grid-column:span 7;grid-row:span 1}
+
+/* ══════════════════════ VIDEO ══════════════════════ */
+.video-wrapper{
+  border-radius:24px;overflow:hidden;
+  background:#080F1E;border:1px solid rgba(200,152,42,0.2);
+}
+#vcanvas{width:100%;height:520px;display:block}
+
+.video-controls{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 24px;background:rgba(8,15,30,0.98);
+  border-top:1px solid rgba(200,152,42,0.12);
+}
+.vplay{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--gold);border:none;color:var(--navy);
+  font-size:0.9rem;cursor:pointer;transition:all 0.2s;flex-shrink:0;
+}
+.vplay:hover{background:var(--gold2);transform:scale(1.06)}
+.vprogress{
+  flex:1;height:4px;background:rgba(255,255,255,0.1);
+  border-radius:2px;cursor:pointer;position:relative;
+}
+.vfill{height:100%;background:var(--gold);border-radius:2px;transition:width 0.08s linear;width:0%}
+.vtime{font-size:0.75rem;color:rgba(255,255,255,0.4);min-width:70px;text-align:right}
+
+.scene-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.stab{
+  padding:9px 18px;border-radius:100px;font-size:0.78rem;font-weight:600;
+  background:var(--light);border:1px solid var(--border);
+  color:var(--muted);cursor:pointer;transition:all 0.2s;
+}
+.stab:hover{background:var(--gold-pale);border-color:rgba(200,152,42,0.3)}
+.stab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* ══════════════════════ FEATURES GRID ══════════════════════ */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);border-radius:20px;overflow:hidden;margin-top:0}
+.feat{padding:36px 32px;background:rgba(255,255,255,0.025);transition:background 0.25s;cursor:default}
+.feat:hover{background:rgba(255,255,255,0.05)}
+.feat-num{font-size:0.65rem;font-weight:700;color:rgba(255,255,255,0.2);letter-spacing:0.15em;margin-bottom:20px}
+.feat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px}
+.feat-name{font-size:1rem;font-weight:600;color:#fff;margin-bottom:8px}
+.feat-body{font-size:0.82rem;color:rgba(255,255,255,0.4);line-height:1.7}
+
+/* ══════════════════════ CARDS ══════════════════════ */
+.cards-showcase{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:0}
+.showcase-card{
+  border-radius:20px;padding:28px 22px;cursor:pointer;
+  transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;overflow:hidden;
+}
+.showcase-card:hover{transform:translateY(-8px) rotate(-1deg)}
+.sc-bg1{background:linear-gradient(145deg,#0D1B3E,#1A2D6B)}
+.sc-bg2{background:linear-gradient(145deg,#1A3810,#2D5C1A)}
+.sc-bg3{background:linear-gradient(145deg,#2A1E4A,#3D2D6B)}
+.sc-bg4{background:linear-gradient(145deg,#3A2A08,#6B4E10)}
+.sc-shine{position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.sc-emoji{font-size:2rem;margin-bottom:12px}
+.sc-tag{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:8px;font-weight:700}
+.sc-title{font-size:0.95rem;font-weight:700;color:#fff;line-height:1.35;margin-bottom:10px}
+.sc-body{font-size:0.78rem;color:rgba(255,255,255,0.5);line-height:1.6}
+.sc-count{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:rgba(255,255,255,0.08);position:absolute;bottom:10px;right:16px;line-height:1}
+
+/* ══════════════════════ TIMELINE ══════════════════════ */
+.timeline-wrap{position:relative;padding-left:60px;margin-top:48px}
+.timeline-wrap::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:36px;opacity:0;transform:translateX(-16px);transition:all 0.5s}
+.tl-item.vis{opacity:1;transform:translateX(0)}
+.tl-dot{
+  position:absolute;left:-48px;top:12px;
+  width:48px;height:48px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  border:3px solid var(--cream);
+}
+.tl-time{font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.tl-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.tl-body{font-size:0.85rem;color:var(--muted);line-height:1.7}
+
+/* ══════════════════════ FOOTER CTA ══════════════════════ */
+.cta-section{background:var(--navy);padding:80px 40px;text-align:center}
+.cta-inner{max-width:600px;margin:0 auto}
+.cta-logo{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:#fff}
+.cta-logo span{color:var(--gold2)}
+.cta-sub{font-size:1rem;color:rgba(255,255,255,0.4);line-height:1.8;margin:16px 0 32px}
+.cta-link{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--gold);color:var(--navy);
+  padding:16px 40px;border-radius:100px;font-size:0.9rem;font-weight:700;
+  text-decoration:none;transition:all 0.2s;
+  box-shadow:0 8px 32px rgba(200,152,42,0.35);
+}
+.cta-link:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 40px rgba(200,152,42,0.45)}
+.credits{font-size:0.75rem;color:rgba(255,255,255,0.2);margin-top:40px;line-height:2}
+
+@media(max-width:900px){
+  .gallery-mosaic{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .gi1,.gi2,.gi3,.gi4,.gi5,.gi6{grid-column:span 1;grid-row:span 1}
+  .cards-showcase{grid-template-columns:repeat(2,1fr)}
+  .features-grid{grid-template-columns:1fr}
+  .viewer-stats{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="inicio">
+  <div class="hero-stars" id="stars"></div>
+  <div class="hero-ring" style="width:600px;height:600px;top:50%;left:50%;margin:-300px 0 0 -300px;animation-delay:0s"></div>
+  <div class="hero-ring" style="width:900px;height:900px;top:50%;left:50%;margin:-450px 0 0 -450px;animation-delay:3s"></div>
+
+  <div class="hero-badge"><span></span>Examen Final · Innovación Social<span></span></div>
+
+  <div class="hero-logo-area">
+    <div class="hero-icon">🤝</div>
+    <h1 class="hero-title">CONEC<span class="gold">TA</span><br>15</h1>
+    <p class="hero-subtitle">15 minutos que los conectan</p>
+  </div>
+
+  <p class="hero-desc">Un sistema híbrido (kit físico + app) que guía a los padres para conectar emocionalmente con sus hijos en solo 15 minutos al día. Sin presión. Sin vergüenza.</p>
+
+  <div class="hero-pills">
+    <div class="hero-pill gold">Kit Físico</div>
+    <div class="hero-pill">App Móvil</div>
+    <div class="hero-pill">ODS 3 · Salud</div>
+    <div class="hero-pill">ODS 4 · Educación</div>
+    <div class="hero-pill">Grupo 9 · Conti</div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Explorar prototipo</span>
+  </div>
+</section>
+
+<!-- ══ STICKY NAV ══ -->
+<nav class="sticky-nav">
+  <div class="snav-logo">Conec<span>ta</span>15</div>
+  <div class="snav-links">
+    <a class="snav-link" href="#prototipo3d">Vista 3D</a>
+    <a class="snav-link" href="#galeria">Fotografías</a>
+    <a class="snav-link" href="#video">Video</a>
+    <a class="snav-link" href="#tarjetas">Tarjetas</a>
+    <a class="snav-link" href="#como">¿Cómo funciona?</a>
+  </div>
+  <div class="snav-tag">PA-03</div>
+</nav>
+
+<!-- ══ SECTION 1: PROBLEMA ══ -->
+<section class="section" id="problema">
+  <div class="eyebrow">El problema identificado</div>
+  <h2 class="section-title">Padres presentes en cuerpo,<br>ausentes en alma</h2>
+  <p class="section-desc">Nuestras entrevistas revelaron que el obstáculo no es falta de amor, sino <em>incapacidad aprendida</em>: los padres quieren conectar con sus hijos pero se sienten torpes o ridículos al jugar con ellos.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+    <div style="padding:28px;background:var(--white);border:1px solid var(--border);border-radius:16px;border-top:3px solid var(--gold)">
+      <div style="font-size:2rem;margin-bottom:12px">🧠</div>
+      <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Insight 1</div>
+      <p style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-bottom:8px">Los niños sienten que el celular es su rival</p>
+      <p style="font-size:0.8rem;color:var(--muted);line-height:1.6">Sin atención plena del padre, el niño desarrolla sentimientos de invisibilidad y rechazo.</p>
+    </div>
+    <div style="padding:28px;background:var(--white);border:1px solid var(--border);border-radius:16px;border-top:3px solid var(--navy)">
+      <div style="font-size:2rem;margin-bottom:12px">😰</div>
+      <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--navy);margin-bottom:8px">Insight 2</div>
+      <p style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-bottom:8px">Crianza rígida = incapacidad de jugar</p>
+      <p style="font-size:0.8rem;color:var(--muted);line-height:1.6">Muchos padres no jugaron en su infancia y se sienten "torpes" al intentarlo con sus hijos.</p>
+    </div>
+    <div style="padding:28px;background:var(--white);border:1px solid var(--border);border-radius:16px;border-top:3px solid #3A7A28">
+      <div style="font-size:2rem;margin-bottom:12px">⏰</div>
+      <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#3A7A28;margin-bottom:8px">Insight 3</div>
+      <p style="font-size:0.88rem;color:var(--ink);font-weight:600;margin-bottom:8px">No es falta de tiempo, es falta de guía</p>
+      <p style="font-size:0.8rem;color:var(--muted);line-height:1.6">Solo necesitamos darle "atajos" lúdicos aplicables en 15 minutos al llegar a casa cansado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 2: PROTOTIPO 3D ══ -->
+<div class="section-bg-dark" id="prototipo3d">
+<div class="section-inner dark">
+  <div class="eyebrow">Prototipo 3D interactivo</div>
+  <h2 class="section-title" style="color:#fff">El corazón del sistema:<br>arrastra y explora la caja</h2>
+  <p class="section-desc" style="color:rgba(255,255,255,0.45);margin-bottom:32px">Rota la caja con el cursor · Scroll para zoom · Usa los botones para ver cada cara</p>
+
+  <div class="viewer-wrapper">
+    <canvas id="canvas3d"></canvas>
+    <div class="viewer-ui">
+      <div class="v-title">
+        <h2>CONEC<span>TA</span>15</h2>
+        <p>🖱 Arrastra para rotar · Scroll para zoom</p>
+      </div>
+      <div class="v-controls">
+        <button class="v-btn on" id="spinBtn" onclick="toggleSpin(this)" title="Auto-rotar">⟳</button>
+        <button class="v-btn" onclick="resetCam()" title="Resetear">↺</button>
+        <button class="v-btn" onclick="zoomIn()" title="Acercar">+</button>
+        <button class="v-btn" onclick="zoomOut()" title="Alejar">−</button>
+      </div>
+      <div class="v-views">
+        <button class="v-view-btn" onclick="goView('front')">▶ Frente</button>
+        <button class="v-view-btn" onclick="goView('top')">▶ Superior</button>
+        <button class="v-view-btn" onclick="goView('side')">▶ Lateral</button>
+        <button class="v-view-btn" onclick="goView('back')">▶ Posterior</button>
+        <button class="v-view-btn" onclick="goView('iso')">▶ Isométrico</button>
+      </div>
+      <div class="v-hint">🖱 Arrastra · Scroll zoom · Botones de vista</div>
+    </div>
+    <div class="viewer-stats">
+      <div class="vstat"><div class="vstat-label">Nombre</div><div class="vstat-val">Conecta15</div><div class="vstat-sub">Kit familia</div></div>
+      <div class="vstat"><div class="vstat-label">Contenido</div><div class="vstat-val">65 piezas</div><div class="vstat-sub">Tarjetas + panel</div></div>
+      <div class="vstat"><div class="vstat-label">Uso diario</div><div class="vstat-val">15 min</div><div class="vstat-sub">1 misión al día</div></div>
+      <div class="vstat"><div class="vstat-label">Duración</div><div class="vstat-val">30 días</div><div class="vstat-sub">Ciclo completo</div></div>
+      <div class="vstat"><div class="vstat-label">Dimensiones</div><div class="vstat-val">20×15×7cm</div><div class="vstat-sub">Eco-friendly</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ SECTION 3: GALERÍA ══ -->
+<div class="section-bg-light" id="galeria">
+<div class="section-inner">
+  <div class="eyebrow">Fotografías del prototipo</div>
+  <h2 class="section-title">El kit en detalle:<br>cada ángulo, cada pieza</h2>
+  <p class="section-desc">Renders fotorrealistas del kit Conecta15 mostrando su diseño, contenido y experiencia de uso real.</p>
+
+  <div class="gallery-mosaic">
+    <div class="gitem gi1"><canvas id="g1"></canvas><div class="gcaption"><div class="gcap-tag">Vista principal</div><div class="gcap-title">Caja Conecta15 — presentación editorial</div></div></div>
+    <div class="gitem gi2"><canvas id="g2"></canvas><div class="gcaption"><div class="gcap-tag">Contenido</div><div class="gcap-title">Tarjetas desplegadas sobre la mesa</div></div></div>
+    <div class="gitem gi3"><canvas id="g3"></canvas><div class="gcaption"><div class="gcap-tag">Detalle</div><div class="gcap-title">Frente del kit — logo y marca</div></div></div>
+    <div class="gitem gi4"><canvas id="g4"></canvas><div class="gcaption"><div class="gcap-tag">Caja abierta</div><div class="gcap-title">Interior del kit — todo listo para usar</div></div></div>
+    <div class="gitem gi5"><canvas id="g5"></canvas><div class="gcaption"><div class="gcap-tag">Panel de stickers</div><div class="gcap-title">Progreso visual de la racha</div></div></div>
+    <div class="gitem gi6"><canvas id="g6"></canvas><div class="gcaption"><div class="gcap-tag">Escena familiar</div><div class="gcap-title">Papá e hijo usando el kit juntos</div></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ SECTION 4: VIDEO ══ -->
+<section class="section" id="video">
+  <div class="eyebrow">Video del prototipo</div>
+  <h2 class="section-title">Presentación animada<br>del sistema Conecta15</h2>
+  <p class="section-desc">Video explicativo completo: unboxing, tarjetas, misión del día, panel de stickers y app companion.</p>
+
+  <div class="scene-tabs">
+    <button class="stab on" onclick="selScene(0,this)">01 · Unboxing</button>
+    <button class="stab" onclick="selScene(1,this)">02 · Las tarjetas</button>
+    <button class="stab" onclick="selScene(2,this)">03 · Misión del día</button>
+    <button class="stab" onclick="selScene(3,this)">04 · Los 15 minutos</button>
+    <button class="stab" onclick="selScene(4,this)">05 · App companion</button>
+    <button class="stab" onclick="selScene(5,this)">06 · Cierre / logro</button>
+  </div>
+
+  <div class="video-wrapper">
+    <canvas id="vcanvas"></canvas>
+    <div class="video-controls">
+      <button class="vplay" id="vplayBtn" onclick="vidToggle()">▶</button>
+      <div class="vprogress" id="vprog" onclick="vidSeek(event)">
+        <div class="vfill" id="vfill"></div>
+      </div>
+      <div class="vtime" id="vtime">0:00 / 1:00</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 5: TARJETAS ══ -->
+<div class="section-bg-light" id="tarjetas">
+<div class="section-inner">
+  <div class="eyebrow">Familias de tarjetas</div>
+  <h2 class="section-title">4 tipos de tarjeta,<br>1 objetivo: conexión real</h2>
+  <p class="section-desc">Cada carta está diseñada para leerse en 10 segundos y aplicarse de inmediato. Sin manuales, sin esfuerzo mental.</p>
+
+  <div class="cards-showcase">
+    <div class="showcase-card sc-bg1">
+      <div class="sc-shine"></div>
+      <div class="sc-emoji">🎯</div>
+      <div class="sc-tag" style="color:var(--gold2)">Misión del día</div>
+      <div class="sc-title">"Imita a tu hijo como si fueras su reflejo"</div>
+      <div class="sc-body">Haz exactamente lo que tu hijo hace por 1 minuto. Copia su voz, sus movimientos, su juego. Luego agrega una variación.</div>
+      <div class="sc-count">01</div>
+    </div>
+    <div class="showcase-card sc-bg2">
+      <div class="sc-shine"></div>
+      <div class="sc-emoji">💬</div>
+      <div class="sc-tag" style="color:#97C459">Frase que conecta</div>
+      <div class="sc-title">"Enséñame cómo haces eso"</div>
+      <div class="sc-body">Una pregunta que convierte al niño en el experto y al padre en el alumno. Invierte los roles, genera confianza.</div>
+      <div class="sc-count">02</div>
+    </div>
+    <div class="showcase-card sc-bg3">
+      <div class="sc-shine"></div>
+      <div class="sc-emoji">🛡️</div>
+      <div class="sc-tag" style="color:#AFA9EC">Recordatorio</div>
+      <div class="sc-title">"No necesitas hacerlo perfecto, solo estar presente"</div>
+      <div class="sc-body">Frases anti-vergüenza. Le dan al padre el permiso emocional que necesita para conectar sin juzgarse.</div>
+      <div class="sc-count">03</div>
+    </div>
+    <div class="showcase-card sc-bg4">
+      <div class="sc-shine"></div>
+      <div class="sc-emoji">⭐</div>
+      <div class="sc-tag" style="color:var(--gold3)">Logro compartido</div>
+      <div class="sc-title">"¡Pegué mi sticker! Misión cumplida hoy."</div>
+      <div class="sc-body">El niño pega el sticker en el panel del papá. La conexión queda registrada visualmente. Celebración real.</div>
+      <div class="sc-count">04</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ SECTION 6: CÓMO FUNCIONA ══ -->
+<section class="section" id="como">
+  <div class="eyebrow">¿Cómo funciona?</div>
+  <h2 class="section-title">15 minutos bien<br>estructurados</h2>
+
+  <div class="timeline-wrap" id="tlwrap">
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#FDF5E0">📦</div>
+      <div class="tl-time">Min 0 · Llegada a casa</div>
+      <div class="tl-title">Abre el kit y toma una carta</div>
+      <div class="tl-body">El papá saca la carta del día de la caja Conecta15. La lee en 10 segundos: una instrucción visual, sin texto largo.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#E8F0E0">🛡️</div>
+      <div class="tl-time">Min 1 · Preparación mental</div>
+      <div class="tl-title">Lee el recordatorio emocional</div>
+      <div class="tl-body">"No necesitas hacerlo perfecto, solo estar presente." Esto elimina el miedo al ridículo y activa la disposición.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#EDE8F5">🪞</div>
+      <div class="tl-time">Min 2–12 · Conexión activa</div>
+      <div class="tl-title">Juega siguiendo la guía espejo</div>
+      <div class="tl-body">El papá sigue la instrucción: imita al niño, usa la frase de conexión, se deja llevar por el mundo imaginario de su hijo.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#FDF5E0">💬</div>
+      <div class="tl-time">Min 13–14 · Escucha activa</div>
+      <div class="tl-title">Usa la frase que conecta</div>
+      <div class="tl-body">"Enséñame cómo haces eso." Una pregunta simple que valida al niño y mantiene el vínculo emocional abierto.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#FDF5E0">⭐</div>
+      <div class="tl-time">Min 15 · Celebración</div>
+      <div class="tl-title">El niño pega su sticker</div>
+      <div class="tl-body">El niño pone el sticker en el panel del papá. Ambos ven el progreso juntos. La conexión queda registrada. Se repite mañana.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 7: FEATURES ══ -->
+<div class="section-bg-dark" id="diferencial">
+<div class="section-inner dark">
+  <div class="eyebrow">Lo que hace único a Conecta15</div>
+  <h2 class="section-title" style="color:#fff">6 decisiones de diseño<br>basadas en evidencia real</h2>
+  <p class="section-desc" style="color:rgba(255,255,255,0.45);margin-bottom:40px">Cada detalle del kit nació de las entrevistas reales con padres, educadores y niños de 3 a 6 años.</p>
+
+  <div class="features-grid">
+    <div class="feat"><div class="feat-num">01</div><div class="feat-icon" style="background:rgba(200,152,42,0.12)">🎯</div><div class="feat-name">1 sola misión al día</div><div class="feat-body">No 3 actividades agotadoras. Una sola. El padre cansado puede cumplirla sin esfuerzo extra.</div></div>
+    <div class="feat"><div class="feat-num">02</div><div class="feat-icon" style="background:rgba(200,152,42,0.08)">🙈</div><div class="feat-name">Sin vergüenza garantizada</div><div class="feat-body">Cada carta incluye un recordatorio emocional que le da permiso al padre para ser "torpe" y conectar igual.</div></div>
+    <div class="feat"><div class="feat-num">03</div><div class="feat-icon" style="background:rgba(200,152,42,0.08)">👁️</div><div class="feat-name">100% visual e intuitivo</div><div class="feat-body">Íconos, emojis, infografías. Cero manuales. El padre cansado no lee instrucciones largas: actúa.</div></div>
+    <div class="feat"><div class="feat-num">04</div><div class="feat-icon" style="background:rgba(200,152,42,0.08)">⭐</div><div class="feat-name">El niño como protagonista</div><div class="feat-body">Es el niño quien pega el sticker. La celebración es suya, el vínculo es compartido. Refuerzo positivo real.</div></div>
+    <div class="feat"><div class="feat-num">05</div><div class="feat-icon" style="background:rgba(200,152,42,0.08)">📵</div><div class="feat-name">Sin tecnología central</div><div class="feat-body">El kit físico fuerza el contacto visual y táctil. La app es apoyo opcional, nunca la protagonista.</div></div>
+    <div class="feat"><div class="feat-num">06</div><div class="feat-icon" style="background:rgba(200,152,42,0.08)">🌱</div><div class="feat-name">Impacto generacional</div><div class="feat-body">Al enseñar al padre a jugar, ese niño crecerá sabiendo cómo conectar con sus propios hijos en el futuro.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ FOOTER CTA ══ -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-logo">CONEC<span>TA</span>15</div>
+    <p class="cta-sub">15 minutos que los conectan<br><br>Grupo 9 · Los Innovadores de la Conti<br>Universidad Continental · Innovación Social<br>Dra. Angela María Mendoza Castro</p>
+  </div>
+</div>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ══ HERO STARS ══ */
+(function(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div');
+    const sz=Math.random()*2+1;
+    s.className='hero-star';
+    s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;
+    c.appendChild(s);
+  }
+})();
+
+/* ══ THREE.JS 3D BOX ══ */
+const cv=document.getElementById('canvas3d');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(0x080F1E,1);
+renderer.shadowMap.enabled=true;
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,cv.clientWidth/580,0.1,100);
+camera.position.set(0,0.6,5.5);
+
+function resizeCv(){
+  const w=cv.parentElement.clientWidth||800;
+  renderer.setSize(w,580);camera.aspect=w/580;camera.updateProjectionMatrix();
+}
+resizeCv();
+window.addEventListener('resize',resizeCv);
+
+/* Lighting */
+scene.add(new THREE.AmbientLight(0xCCDDFF,0.5));
+const sun=new THREE.DirectionalLight(0xFFF5E0,1.4);sun.position.set(4,6,5);sun.castShadow=true;scene.add(sun);
+const fill=new THREE.DirectionalLight(0x6688CC,0.4);fill.position.set(-5,-3,-4);scene.add(fill);
+const rim=new THREE.DirectionalLight(0xC8982A,0.35);rim.position.set(0,2,-6);scene.add(rim);
+
+/* Texture maker */
+function mkTex(fn,w=512,h=512){
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const ctx=c.getContext('2d');fn(ctx,w,h);
+  return new THREE.CanvasTexture(c);
+}
+
+/* FRONT FACE */
+const fTex=mkTex((ctx,W,H)=>{
+  ctx.fillStyle='#0D1B3E';ctx.fillRect(0,0,W,H);
+  /* subtle grid */
+  ctx.strokeStyle='rgba(200,152,42,0.08)';ctx.lineWidth=1;
+  for(let i=0;i<W;i+=32){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke()}
+  for(let j=0;j<H;j+=32){ctx.beginPath();ctx.moveTo(0,j);ctx.lineTo(W,j);ctx.stroke()}
+  /* top gold bar */
+  ctx.fillStyle='#C8982A';ctx.fillRect(0,0,W,8);
+  /* border */
+  ctx.strokeStyle='rgba(200,152,42,0.3)';ctx.lineWidth=3;ctx.strokeRect(20,20,W-40,H-40);
+  /* icon circle */
+  ctx.fillStyle='rgba(200,152,42,0.15)';ctx.beginPath();ctx.arc(W/2,120,60,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.5)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,120,60,0,Math.PI*2);ctx.stroke();
+  ctx.font='56px serif';ctx.textAlign='center';ctx.fillText('🤝',W/2,142);
+  /* title */
+  ctx.fillStyle='#FFFFFF';ctx.font='bold 56px "Playfair Display",serif';ctx.textAlign='center';
+  ctx.fillText('CONECTA',W/2,240);
+  ctx.fillStyle='#C8982A';ctx.font='bold 80px "Playfair Display",serif';
+  ctx.fillText('15',W/2,335);
+  /* tagline */
+  ctx.fillStyle='rgba(255,255,255,0.4)';ctx.font='500 18px Inter,sans-serif';ctx.letterSpacing='0.15em';
+  ctx.fillText('15 MINUTOS QUE LOS CONECTAN',W/2,380);
+  /* divider */
+  ctx.strokeStyle='rgba(200,152,42,0.3)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(80,405);ctx.lineTo(W-80,405);ctx.stroke();
+  /* pills */
+  const pills=['JUGAR','ESCUCHAR','CONECTAR'];
+  pills.forEach((p,i)=>{
+    const px=W/2-140+i*140,py=430;
+    ctx.fillStyle='rgba(200,152,42,0.15)';
+    ctx.beginPath();ctx.roundRect(px-48,py,96,28,14);ctx.fill();
+    ctx.strokeStyle='rgba(200,152,42,0.4)';ctx.lineWidth=1;ctx.stroke();
+    ctx.fillStyle='#C8982A';ctx.font='bold 12px Inter,sans-serif';ctx.letterSpacing='0.1em';
+    ctx.fillText(p,px,py+18);
+  });
+  /* dots */
+  ['#C8982A','#FFFFFF','#C8982A','#FFFFFF'].forEach((c,i)=>{
+    ctx.beginPath();ctx.arc(W/2-30+i*20,490,6,0,Math.PI*2);
+    ctx.fillStyle=c;ctx.globalAlpha=0.5;ctx.fill();ctx.globalAlpha=1;
+  });
+});
+
+/* TOP FACE */
+const tTex=mkTex((ctx,W,H)=>{
+  ctx.fillStyle='#142254';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(200,152,42,0.2)';ctx.lineWidth=2;ctx.strokeRect(16,16,W-32,H-32);
+  ctx.fillStyle='#FFFFFF';ctx.font='bold 40px serif';ctx.textAlign='center';
+  ctx.fillText('CONECTA15',W/2,H/2-8);
+  ctx.fillStyle='rgba(200,152,42,0.6)';ctx.font='16px sans-serif';
+  ctx.fillText('Edición Familia · 30 días',W/2,H/2+24);
+});
+
+/* SIDE FACE RIGHT */
+const sTex=mkTex((ctx,W,H)=>{
+  ctx.fillStyle='#1A2D6B';ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/2);
+  ctx.fillStyle='rgba(200,152,42,0.7)';ctx.font='bold 28px serif';ctx.textAlign='center';
+  ctx.fillText('15 min · 1 misión · conexión real',0,0);
+  ctx.restore();
+  ctx.fillStyle='rgba(200,152,42,0.08)';
+  for(let i=0;i<W;i+=24){ctx.fillRect(i,0,1,H)}
+});
+
+/* SIDE FACE LEFT */
+const s2Tex=mkTex((ctx,W,H)=>{
+  ctx.fillStyle='#0D1B3E';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(200,152,42,0.12)';ctx.fillRect(0,0,8,H);
+  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(Math.PI/2);
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='22px sans-serif';ctx.textAlign='center';
+  ctx.fillText('ODS 3 · ODS 4 · Kit Eco-friendly',0,0);
+  ctx.restore();
+});
+
+/* BOTTOM */
+const bTex=mkTex((ctx,W,H)=>{
+  ctx.fillStyle='#C8982A';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(13,27,62,0.3)';ctx.font='bold 20px sans-serif';ctx.textAlign='center';
+  ctx.fillText('Grupo 9 · Universidad Continental',W/2,H/2);
+});
+
+/* BACK */
+const backTex=mkTex((ctx,W,H)=>{
+  ctx.fillStyle='#0D1B3E';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(200,152,42,0.2)';ctx.lineWidth=2;ctx.strokeRect(20,20,W-40,H-40);
+  ctx.fillStyle='#C8982A';ctx.font='bold 24px serif';ctx.textAlign='center';
+  ctx.fillText('¿Cómo funciona?',W/2,80);
+  const steps=[
+    '1. Abre el kit y toma la carta del día',
+    '2. Lee el recordatorio emocional',
+    '3. Juega siguiendo la guía espejo',
+    '4. Usa la frase de conexión',
+    '5. El niño pega su sticker ⭐'
+  ];
+  ctx.fillStyle='rgba(255,255,255,0.6)';ctx.font='20px sans-serif';
+  steps.forEach((s,i)=>ctx.fillText(s,W/2,150+i*60));
+  ctx.strokeStyle='rgba(200,152,42,0.3)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(80,115);ctx.lineTo(W-80,115);ctx.stroke();
+});
+
+const mats=[
+  new THREE.MeshLambertMaterial({map:sTex}),   // right
+  new THREE.MeshLambertMaterial({map:s2Tex}),  // left
+  new THREE.MeshLambertMaterial({map:tTex}),   // top
+  new THREE.MeshLambertMaterial({map:bTex}),   // bottom
+  new THREE.MeshLambertMaterial({map:fTex}),   // front
+  new THREE.MeshLambertMaterial({map:backTex}) // back
+];
+
+const boxGeo=new THREE.BoxGeometry(3.4,2.1,1.5);
+const box=new THREE.Mesh(boxGeo,mats);
+scene.add(box);
+
+/* Edge glow */
+const edgeGeo=new THREE.EdgesGeometry(boxGeo);
+const edgeMat=new THREE.LineBasicMaterial({color:0xC8982A,transparent:true,opacity:0.25});
+box.add(new THREE.LineSegments(edgeGeo,edgeMat));
+
+/* Floating particles */
+const pGeo=new THREE.BufferGeometry();
+const pPos=new Float32Array(150*3);
+for(let i=0;i<450;i++)pPos[i]=(Math.random()-0.5)*12;
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+const pMat=new THREE.PointsMaterial({color:0xC8982A,size:0.025,transparent:true,opacity:0.4});
+scene.add(new THREE.Points(pGeo,pMat));
+
+/* Shadow plane */
+const planeGeo=new THREE.PlaneGeometry(14,14);
+const planeMat=new THREE.MeshLambertMaterial({color:0x060C1A,transparent:true,opacity:0.5});
+const plane=new THREE.Mesh(planeGeo,planeMat);
+plane.rotation.x=-Math.PI/2;plane.position.y=-2;
+scene.add(plane);
+
+/* Controls state */
+let dragging=false,px0=0,py0=0,autoSpin=true,bobT=0;
+let tRX=0.25,tRY=0.5,cRX=0.25,cRY=0.5,tZ=5.5,cZ=5.5;
+
+cv.addEventListener('mousedown',e=>{dragging=true;px0=e.clientX;py0=e.clientY;autoSpin=false;document.getElementById('spinBtn').classList.remove('on')});
+cv.addEventListener('touchstart',e=>{dragging=true;px0=e.touches[0].clientX;py0=e.touches[0].clientY;autoSpin=false},{passive:true});
+window.addEventListener('mouseup',()=>dragging=false);
+window.addEventListener('touchend',()=>dragging=false);
+window.addEventListener('mousemove',e=>{
+  if(!dragging)return;
+  tRY+=(e.clientX-px0)*0.011;
+  tRX+=(e.clientY-py0)*0.011;
+  tRX=Math.max(-1.3,Math.min(1.3,tRX));
+  px0=e.clientX;py0=e.clientY;
+});
+window.addEventListener('touchmove',e=>{
+  if(!dragging)return;
+  tRY+=(e.touches[0].clientX-px0)*0.011;
+  tRX+=(e.touches[0].clientY-py0)*0.011;
+  px0=e.touches[0].clientX;py0=e.touches[0].clientY;
+},{passive:true});
+cv.addEventListener('wheel',e=>{tZ=Math.max(2.8,Math.min(9,tZ+e.deltaY*0.007));e.preventDefault()},{passive:false});
+
+function toggleSpin(btn){autoSpin=!autoSpin;btn.classList.toggle('on',autoSpin)}
+function resetCam(){tRX=0.25;tRY=0.5;tZ=5.5;autoSpin=true;document.getElementById('spinBtn').classList.add('on')}
+function zoomIn(){tZ=Math.max(2.8,tZ-0.4)}
+function zoomOut(){tZ=Math.min(9,tZ+0.4)}
+function goView(v){
+  autoSpin=false;document.getElementById('spinBtn').classList.remove('on');
+  if(v==='front'){tRX=0;tRY=0;tZ=4.5}
+  else if(v==='top'){tRX=-1.2;tRY=0;tZ=5}
+  else if(v==='side'){tRX=0;tRY=Math.PI/2;tZ=4.8}
+  else if(v==='back'){tRX=0;tRY=Math.PI;tZ=4.5}
+  else if(v==='iso'){tRX=0.4;tRY=-0.7;tZ=5}
+}
+
+let t3=0;
+(function loop(){
+  requestAnimationFrame(loop);
+  t3+=0.01;bobT+=0.012;
+  if(autoSpin) tRY+=0.004;
+  cRX+=(tRX-cRX)*0.07;cRY+=(tRY-cRY)*0.07;cZ+=(tZ-cZ)*0.07;
+  box.rotation.x=cRX;box.rotation.y=cRY;
+  box.position.y=Math.sin(bobT)*0.07;
+  camera.position.z=cZ;
+  renderer.render(scene,camera);
+})();
+
+/* ══ GALLERY RENDERS ══ */
+function renderGallery(){
+  gDraw('g1',drawG1);gDraw('g2',drawG2);gDraw('g3',drawG3);
+  gDraw('g4',drawG4);gDraw('g5',drawG5);gDraw('g6',drawG6);
+}
+
+function gDraw(id,fn){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const W=el.offsetWidth||400,H=el.offsetHeight||280;
+  el.width=W*2;el.height=H*2;
+  const ctx=el.getContext('2d');ctx.scale(2,2);
+  fn(ctx,W,H);
+}
+
+/* G1: Hero box render */
+function drawG1(ctx,W,H){
+  /* dark studio bg */
+  ctx.fillStyle='#080F1E';ctx.fillRect(0,0,W,H);
+  /* vignette */
+  const vg=ctx.createRadialGradient(W/2,H/2,H*0.2,W/2,H/2,H*0.8);
+  vg.addColorStop(0,'rgba(200,152,42,0.04)');vg.addColorStop(1,'rgba(0,0,0,0.6)');
+  ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  /* grid */
+  ctx.strokeStyle='rgba(200,152,42,0.05)';ctx.lineWidth=1;
+  for(let i=0;i<W;i+=30){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke()}
+  /* 3D box */
+  const bx=W*0.42,by=H*0.5;const bw=180,bh=120,bd=60;
+  /* shadow */
+  ctx.fillStyle='rgba(0,0,0,0.5)';ctx.beginPath();ctx.ellipse(bx+20,by+bh/2+10,bw/2+20,18,0,0,Math.PI*2);ctx.fill();
+  /* top face */
+  ctx.fillStyle='#142254';
+  ctx.beginPath();ctx.moveTo(bx-bw/2,by-bh/2);ctx.lineTo(bx+bw/2,by-bh/2);ctx.lineTo(bx+bw/2+bd*0.5,by-bh/2-bd*0.35);ctx.lineTo(bx-bw/2+bd*0.5,by-bh/2-bd*0.35);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.4)';ctx.lineWidth=1.5;ctx.stroke();
+  /* right face */
+  ctx.fillStyle='#1A2D6B';
+  ctx.beginPath();ctx.moveTo(bx+bw/2,by-bh/2);ctx.lineTo(bx+bw/2+bd*0.5,by-bh/2-bd*0.35);ctx.lineTo(bx+bw/2+bd*0.5,by+bh/2-bd*0.35);ctx.lineTo(bx+bw/2,by+bh/2);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.3)';ctx.lineWidth=1;ctx.stroke();
+  /* front face */
+  ctx.fillStyle='#0D1B3E';
+  ctx.beginPath();ctx.roundRect(bx-bw/2,by-bh/2,bw,bh,6);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.5)';ctx.lineWidth=2;ctx.stroke();
+  /* front content */
+  ctx.fillStyle='#C8982A';ctx.fillRect(bx-bw/2,by-bh/2,bw,4);
+  ctx.font='bold 18px serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('CONECTA',bx,by-14);
+  ctx.fillStyle='#C8982A';ctx.font='bold 26px serif';ctx.fillText('15',bx,by+14);
+  ctx.fillStyle='rgba(255,255,255,0.35)';ctx.font='7px sans-serif';ctx.fillText('15 MINUTOS QUE LOS CONECTAN',bx,by+30);
+  /* gold divider tag */
+  ctx.fillStyle='rgba(200,152,42,0.9)';
+  ctx.beginPath();ctx.roundRect(bx-50,by+40,100,20,10);ctx.fill();
+  ctx.fillStyle='#0D1B3E';ctx.font='bold 8px sans-serif';ctx.fillText('JUGAR · ESCUCHAR · CONECTAR',bx,by+53);
+  /* label */
+  ctx.fillStyle='rgba(255,255,255,0.2)';ctx.font='bold 9px sans-serif';ctx.textAlign='left';
+  ctx.fillText('VISTA EDITORIAL — CONECTA15',16,H-14);
+}
+
+/* G2: Cards spread */
+function drawG2(ctx,W,H){
+  ctx.fillStyle='#F5F0E8';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(200,152,42,0.06)';
+  for(let i=0;i<W;i+=20){for(let j=0;j<H;j+=20){ctx.fillRect(i,j,10,10)}}
+  const cards=[
+    {x:W*0.18,y:H/2,r:-0.15,bg:'#0D1B3E',label:'Misión\ndel día',e:'🎯'},
+    {x:W*0.36,y:H/2+8,r:0.06,bg:'#1A3810',label:'Frase que\nconecta',e:'💬'},
+    {x:W*0.55,y:H/2-5,r:-0.09,bg:'#2A1E4A',label:'Recordatorio\nemocional',e:'🛡️'},
+    {x:W*0.74,y:H/2+4,r:0.12,bg:'#3A2A08',label:'Logro\ncompartido',e:'⭐'},
+  ];
+  cards.forEach(c=>{
+    ctx.save();ctx.translate(c.x,c.y);ctx.rotate(c.r);
+    ctx.fillStyle='rgba(0,0,0,0.2)';ctx.beginPath();ctx.roundRect(-40,-58,80,116,10);ctx.fill();
+    ctx.translate(-3,-3);
+    ctx.fillStyle=c.bg;ctx.beginPath();ctx.roundRect(-40,-58,80,116,10);ctx.fill();
+    ctx.strokeStyle='rgba(200,152,42,0.3)';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.font='22px serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(c.e,0,-30);
+    ctx.font='bold 8px sans-serif';ctx.fillStyle='rgba(200,152,42,0.8)';ctx.fillText('CONECTA15',0,-10);
+    ctx.font='bold 8px sans-serif';ctx.fillStyle='rgba(255,255,255,0.8)';
+    c.label.split('\n').forEach((l,i)=>ctx.fillText(l,0,8+i*12));
+    ctx.fillStyle='rgba(200,152,42,0.15)';ctx.beginPath();ctx.roundRect(-38,40,76,12,6);ctx.fill();
+    ctx.restore();
+    ctx.fillStyle='rgba(0,0,0,0.15)';ctx.beginPath();ctx.ellipse(c.x,H-16,28,6,0,0,Math.PI*2);ctx.fill();
+  });
+  ctx.fillStyle='rgba(13,27,62,0.5)';ctx.font='bold 9px sans-serif';ctx.textAlign='left';
+  ctx.fillText('TARJETAS DEL KIT — 4 FAMILIAS · 65 PIEZAS',14,H-10);
+}
+
+/* G3: Close-up front logo */
+function drawG3(ctx,W,H){
+  ctx.fillStyle='#0D1B3E';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(200,152,42,0.07)';ctx.lineWidth=1;
+  for(let i=0;i<W;i+=18){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke()}
+  for(let j=0;j<H;j+=18){ctx.beginPath();ctx.moveTo(0,j);ctx.lineTo(W,j);ctx.stroke()}
+  ctx.fillStyle='rgba(200,152,42,0.07)';ctx.beginPath();ctx.arc(W/2,H/2,Math.min(W,H)*0.42,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.2)';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.strokeStyle='rgba(200,152,42,0.4)';ctx.lineWidth=3;
+  ctx.strokeRect(16,16,W-32,H-32);
+  ctx.fillStyle='#C8982A';ctx.fillRect(16,16,W-32,5);
+  ctx.font='24px serif';ctx.textAlign='center';ctx.fillText('🤝',W/2,H*0.35);
+  ctx.fillStyle='#fff';ctx.font='bold 32px serif';ctx.fillText('CONECTA',W/2,H*0.52);
+  ctx.fillStyle='#C8982A';ctx.font='bold 48px serif';ctx.fillText('15',W/2,H*0.68);
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='8px sans-serif';ctx.letterSpacing='0.12em';
+  ctx.fillText('15 MINUTOS QUE LOS CONECTAN',W/2,H*0.78);
+  ctx.strokeStyle='rgba(200,152,42,0.25)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(W*0.2,H*0.82);ctx.lineTo(W*0.8,H*0.82);ctx.stroke();
+  ctx.fillStyle='rgba(200,152,42,0.6)';ctx.font='bold 7px sans-serif';ctx.letterSpacing='0.08em';
+  ctx.fillText('JUGAR · ESCUCHAR · CONECTAR',W/2,H*0.89);
+}
+
+/* G4: Box open interior */
+function drawG4(ctx,W,H){
+  ctx.fillStyle='#F8F3EC';ctx.fillRect(0,0,W,H);
+  /* wood table */
+  ctx.fillStyle='#8B6220';ctx.fillRect(0,H*0.6,W,H*0.4);
+  ctx.strokeStyle='rgba(100,60,10,0.15)';ctx.lineWidth=1;
+  for(let i=0;i<10;i++){ctx.beginPath();ctx.moveTo(0,H*0.6+i*H*0.04);ctx.lineTo(W,H*0.6+i*H*0.04);ctx.stroke()}
+  /* open box base */
+  const bx=W/2,bh=H*0.35,bw=W*0.6;
+  ctx.fillStyle='#0D1B3E';ctx.beginPath();ctx.roundRect(bx-bw/2,H*0.3,bw,bh,4);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.4)';ctx.lineWidth=2;ctx.stroke();
+  /* lid open */
+  ctx.save();ctx.translate(bx-bw/2,H*0.3);ctx.rotate(-0.6);
+  ctx.fillStyle='#0D1B3E';ctx.beginPath();ctx.roundRect(0,-bh*0.25,bw,bh*0.25,4);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.35)';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='rgba(200,152,42,0.6)';ctx.font='bold 9px serif';ctx.textAlign='center';
+  ctx.fillText('CONECTA15',bw/2,-bh*0.12);
+  ctx.restore();
+  /* interior items */
+  ctx.fillStyle='rgba(200,152,42,0.2)';ctx.beginPath();ctx.roundRect(bx-bw/2+12,H*0.32,bw-24,bh-24,3);ctx.fill();
+  /* mini cards inside */
+  [[bx-45,H*0.42,'#142254'],[bx-10,H*0.38,'#1A3810'],[bx+25,H*0.43,'#2A1E4A']].forEach(([x,y,c])=>{
+    ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x-16,y-22,32,44,4);ctx.fill();
+    ctx.strokeStyle='rgba(200,152,42,0.3)';ctx.lineWidth=1;ctx.stroke();
+  });
+  ctx.fillStyle='rgba(255,255,255,0.15)';ctx.font='7px sans-serif';ctx.textAlign='center';
+  ctx.fillText('Todo lo que necesitas, en una caja que inspira conexión.',bx,H*0.7);
+}
+
+/* G5: Stickers panel */
+function drawG5(ctx,W,H){
+  ctx.fillStyle='#FFFCF5';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(200,152,42,0.1)';ctx.lineWidth=1;
+  for(let i=0;i<W;i+=16){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke()}
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(12,12,W-24,H-24,12);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.25)';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle='#0D1B3E';ctx.font='bold 11px sans-serif';ctx.textAlign='left';ctx.fillText('Panel de progreso — Semana 2',22,34);
+  ctx.fillStyle='#7A8AAA';ctx.font='8px sans-serif';ctx.fillText('14 misiones completadas · racha activa 🔥',22,50);
+  const stks=['🌟','⭐','✨','💫','🌟','⭐','✨','⭐','🌟','⭐','✨','💫','🌟','⭐','','','','','','',''];
+  const cols=7,done=14;
+  stks.slice(0,Math.min(stks.length,21)).forEach((s,i)=>{
+    const sx=22+(i%cols)*((W-44)/cols),sy=62+Math.floor(i/cols)*((H-90)/3);
+    const active=i<done;
+    ctx.fillStyle=active?'rgba(200,152,42,0.12)':'rgba(200,152,42,0.03)';
+    ctx.beginPath();ctx.roundRect(sx,sy,(W-44)/cols-6,28,6);ctx.fill();
+    ctx.strokeStyle=active?'rgba(200,152,42,0.35)':'rgba(200,152,42,0.1)';ctx.lineWidth=1;ctx.stroke();
+    if(s&&active){ctx.font='14px serif';ctx.textAlign='center';ctx.fillText(s,sx+(W-44)/cols/2-3,sy+20)}
+  });
+  ctx.fillStyle='#C8982A';ctx.font='bold 9px sans-serif';ctx.textAlign='left';
+  ctx.fillText('🔥 Racha: 14 días · ¡Increíble progreso!',22,H-16);
+}
+
+/* G6: Family scene */
+function drawG6(ctx,W,H){
+  /* warm room bg */
+  const gr=ctx.createLinearGradient(0,0,0,H);
+  gr.addColorStop(0,'#F5ECD8');gr.addColorStop(1,'#E8D8B8');
+  ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+  /* floor */
+  ctx.fillStyle='#C8A870';ctx.fillRect(0,H*0.65,W,H*0.35);
+  /* table */
+  ctx.fillStyle='#8B6220';ctx.beginPath();ctx.roundRect(W*0.1,H*0.55,W*0.8,H*0.15,4);ctx.fill();
+  ctx.fillStyle='#7A5510';ctx.fillRect(W*0.2,H*0.7,12,H*0.2);ctx.fillRect(W*0.68,H*0.7,12,H*0.2);
+  /* kit on table */
+  const kx=W*0.42,ky=H*0.52;
+  ctx.fillStyle='#0D1B3E';ctx.beginPath();ctx.roundRect(kx-50,ky-20,100,36,4);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.6)';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle='#C8982A';ctx.font='bold 10px serif';ctx.textAlign='center';
+  ctx.fillText('CONECTA15',kx,ky+4);
+  /* card on table */
+  ctx.fillStyle='#1A3810';ctx.beginPath();ctx.roundRect(kx+60,ky-25,48,70,6);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.3)';ctx.lineWidth=1;ctx.stroke();
+  ctx.font='16px serif';ctx.fillText('🎯',kx+84,ky+5);
+  /* dad figure (simple) */
+  ctx.fillStyle='#4A6FA5';ctx.beginPath();ctx.roundRect(W*0.22,H*0.2,50,H*0.35,8);ctx.fill();
+  ctx.fillStyle='#C8A878';ctx.beginPath();ctx.arc(W*0.22+25,H*0.17,22,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#3A5A80';ctx.fillRect(W*0.22-5,H*0.38,10,H*0.2);ctx.fillRect(W*0.22+45,H*0.38,10,H*0.2);
+  /* kid figure */
+  ctx.fillStyle='#E8A040';ctx.beginPath();ctx.roundRect(W*0.58,H*0.3,40,H*0.27,8);ctx.fill();
+  ctx.fillStyle='#C8A878';ctx.beginPath();ctx.arc(W*0.58+20,H*0.27,17,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#C87030';ctx.fillRect(W*0.58-4,H*0.45,8,H*0.16);ctx.fillRect(W*0.58+36,H*0.45,8,H*0.16);
+  /* connection sparkle */
+  ctx.fillStyle='rgba(200,152,42,0.7)';ctx.font='20px serif';ctx.textAlign='center';
+  ctx.fillText('✨',W/2,H*0.38);
+  /* caption */
+  ctx.fillStyle='rgba(13,27,62,0.6)';ctx.font='bold 8px sans-serif';ctx.textAlign='center';
+  ctx.fillText('Fortalece el vínculo · Fácil de usar · Resultados en 15 minutos',W/2,H-10);
+}
+
+window.addEventListener('load',()=>{
+  setTimeout(renderGallery,200);
+});
+window.addEventListener('resize',()=>{setTimeout(renderGallery,100)});
+
+/* ══ VIDEO ══ */
+let vPlaying=false,vT=0,vLastTs=null,vScene=0,vSceneT=0;
+const SDUR=10,NTOTAL=6,VDUR=SDUR*NTOTAL;
+
+function initVideo(){
+  const vc=document.getElementById('vcanvas');
+  if(!vc)return;
+  const w=vc.parentElement.clientWidth||900;
+  vc.width=w*2;vc.height=520*2;vc.style.height='520px';
+  drawVFrame(0);
+}
+
+function selScene(idx,btn){
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  vScene=idx;vT=idx*SDUR;vSceneT=0;
+  drawVFrame(vT);updateVUI();
+}
+function vidToggle(){
+  vPlaying=!vPlaying;
+  document.getElementById('vplayBtn').textContent=vPlaying?'⏸':'▶';
+  if(vPlaying){vLastTs=null;requestAnimationFrame(vLoop)}
+}
+function vLoop(ts){
+  if(!vPlaying)return;
+  if(!vLastTs)vLastTs=ts;
+  const dt=Math.min((ts-vLastTs)/1000,0.05);vLastTs=ts;
+  vT+=dt;vSceneT+=dt;
+  if(vT>=VDUR){vT=0;vSceneT=0;vScene=0}
+  const ns=Math.floor(vT/SDUR);
+  if(ns!==vScene){vScene=ns;vSceneT=0;
+    document.querySelectorAll('.stab').forEach((b,i)=>b.classList.toggle('on',i===vScene))}
+  drawVFrame(vT);updateVUI();
+  requestAnimationFrame(vLoop);
+}
+function vidSeek(e){
+  const r=e.currentTarget.getBoundingClientRect();
+  vT=(e.clientX-r.left)/r.width*VDUR;
+  vScene=Math.floor(vT/SDUR);vSceneT=vT-vScene*SDUR;
+  drawVFrame(vT);updateVUI();
+}
+function updateVUI(){
+  document.getElementById('vfill').style.width=(vT/VDUR*100).toFixed(1)+'%';
+  const s=Math.floor(vT),m=Math.floor(s/60);
+  document.getElementById('vtime').textContent=`${m}:${String(s%60).padStart(2,'0')} / 1:00`;
+}
+
+function drawVFrame(t){
+  const vc=document.getElementById('vcanvas');if(!vc)return;
+  const ctx=vc.getContext('2d');
+  const W=vc.width,H=vc.height;
+  const sc=Math.floor(t/SDUR);
+  const st=t-sc*SDUR;
+  const fade=Math.min(st*1.8,1);
+  ctx.globalAlpha=1;
+  const scenes=[vS0,vS1,vS2,vS3,vS4,vS5];
+  (scenes[Math.min(sc,5)]||vS0)(ctx,W,H,st,fade);
+}
+
+/* SCENE 0: Intro branded */
+function vS0(ctx,W,H,t,fade){
+  ctx.fillStyle='#080F1E';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(200,152,42,0.05)';ctx.lineWidth=2;
+  for(let i=0;i<W;i+=50){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke()}
+  /* pulsing ring */
+  const r=Math.min(W,H)*0.28*(0.9+Math.sin(t*1.2)*0.05);
+  ctx.strokeStyle=`rgba(200,152,42,${0.12+Math.sin(t)*0.06})`;
+  ctx.lineWidth=3;ctx.beginPath();ctx.arc(W/2,H*0.46,r,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle='rgba(200,152,42,0.06)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(W/2,H*0.46,r*1.3,0,Math.PI*2);ctx.stroke();
+  /* icon */
+  ctx.font=`${80*2}px serif`;ctx.textAlign='center';ctx.globalAlpha=fade;
+  ctx.fillText('🤝',W/2,H*0.42+20);
+  /* title */
+  ctx.fillStyle='#FFFFFF';ctx.font=`bold ${36*2}px "Playfair Display",serif`;
+  ctx.fillText('CONECTA15',W/2,H*0.56);
+  ctx.fillStyle='#C8982A';ctx.font=`${16*2}px Inter,sans-serif`;ctx.letterSpacing='0.15em';
+  ctx.fillText('15 MINUTOS QUE LOS CONECTAN',W/2,H*0.63);
+  /* divider */
+  ctx.strokeStyle='rgba(200,152,42,0.4)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(W*0.25,H*0.68);ctx.lineTo(W*0.75,H*0.68);ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,0.25)';ctx.font=`${12*2}px Inter,sans-serif`;ctx.letterSpacing='0.08em';
+  ctx.fillText('Kit físico + App móvil · Sistema híbrido padre-hijo',W/2,H*0.74);
+  ctx.fillText('ODS 3 Salud · ODS 4 Educación · Universidad Continental',W/2,H*0.79);
+  ctx.globalAlpha=1;
+}
+
+/* SCENE 1: Unboxing */
+function vS1(ctx,W,H,t,fade){
+  ctx.fillStyle='#0D1B3E';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(200,152,42,0.06)';ctx.lineWidth=1;
+  for(let i=0;i<W;i+=40){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke()}
+  ctx.globalAlpha=fade;
+  const open=Math.min(t/4.5,1);
+  const bx=W/2,by=H*0.52;const bw=320*2,bh=200*2;
+  /* shadow */
+  ctx.fillStyle='rgba(0,0,0,0.4)';ctx.beginPath();ctx.ellipse(bx,by+bh/2+15,bw/2*0.6,20,0,0,Math.PI*2);ctx.fill();
+  /* box body */
+  ctx.fillStyle='#0D1B3E';ctx.beginPath();ctx.roundRect(bx-bw/2,by-bh/2,bw,bh,16);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.5)';ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle='#C8982A';ctx.fillRect(bx-bw/2,by-bh/2,bw,8);
+  /* lid opening */
+  ctx.save();ctx.translate(bx,by-bh/2);ctx.rotate(-open*0.9);
+  ctx.fillStyle='#142254';ctx.beginPath();ctx.roundRect(-bw/2,0,bw,bh*0.22,8);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.4)';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#C8982A';ctx.font=`bold ${12*2}px serif`;ctx.textAlign='center';
+  ctx.fillText('CONECTA15',0,bh*0.12);
+  ctx.restore();
+  /* box label */
+  ctx.fillStyle='#fff';ctx.font=`bold ${22*2}px serif`;ctx.textAlign='center';
+  ctx.fillText('CONECTA',bx,by-30);ctx.fillStyle='#C8982A';ctx.font=`bold ${30*2}px serif`;
+  ctx.fillText('15',bx,by+30);
+  /* contents appearing */
+  if(open>0.5){
+    const cp=Math.min((open-0.5)*2,1);
+    ctx.globalAlpha=fade*cp;
+    const colors=['#0D1B3E','#1A3810','#2A1E4A'];
+    colors.forEach((c,i)=>{
+      const cx=bx-100*2+i*100*2;const cy=by-bh/2-50*cp*2+i*10;
+      ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(cx-30,cy-44,60,88,8);ctx.fill();
+      ctx.strokeStyle='rgba(200,152,42,0.4)';ctx.lineWidth=1.5;ctx.stroke();
+    });
+  }
+  ctx.globalAlpha=fade;
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font=`${13*2}px Inter,sans-serif`;ctx.textAlign='center';
+  ctx.fillText('Abre el kit · toma la carta del día',W/2,H*0.88);
+  ctx.globalAlpha=1;
+}
+
+/* SCENE 2: Cards */
+function vS2(ctx,W,H,t,fade){
+  ctx.fillStyle='#F8F3EC';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(200,152,42,0.05)';
+  for(let i=0;i<W;i+=30){for(let j=0;j<H;j+=30){ctx.fillRect(i,j,14,14)}}
+  ctx.globalAlpha=fade;
+  const cards=[
+    {bg:'#0D1B3E',e:'🎯',t:'Misión del día',d:'"Imita a tu hijo\ncomo su reflejo"',delay:0},
+    {bg:'#1A3810',e:'💬',t:'Frase que conecta',d:'"Enséñame cómo\nhaces eso"',delay:1.5},
+    {bg:'#2A1E4A',e:'🛡️',t:'Recordatorio',d:'"No necesitas ser\nperfecto"',delay:3},
+    {bg:'#3A2A08',e:'⭐',t:'Logro compartido',d:'"¡Pegué mi sticker!\nMisión cumplida"',delay:4.5},
+  ];
+  cards.forEach((c,i)=>{
+    const prog=Math.max(0,Math.min(1,(t-c.delay)/2));
+    const cw=130*2,ch=180*2;
+    const x=W*0.14+i*(W*0.72/3.5);
+    const y=H/2-ch/2+H*0.05;
+    ctx.save();ctx.translate(x,H+ch-(H+ch)*prog);
+    ctx.rotate((i-1.5)*0.05+Math.sin(t*0.4+i)*0.02);
+    ctx.fillStyle='rgba(0,0,0,0.15)';ctx.beginPath();ctx.roundRect(-cw/2+6,8,cw,ch,14);ctx.fill();
+    ctx.fillStyle=c.bg;ctx.beginPath();ctx.roundRect(-cw/2,0,cw,ch,14);ctx.fill();
+    ctx.strokeStyle='rgba(200,152,42,0.35)';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle='#C8982A';ctx.fillRect(-cw/2,0,cw,4);
+    ctx.font=`${26*2}px serif`;ctx.textAlign='center';ctx.fillText(c.e,0,60);
+    ctx.fillStyle='rgba(200,152,42,0.8)';ctx.font=`bold ${7*2}px sans-serif`;
+    ctx.letterSpacing='0.1em';ctx.fillText(c.t.toUpperCase(),0,96);
+    ctx.fillStyle='rgba(255,255,255,0.8)';ctx.font=`bold ${9*2}px serif`;ctx.letterSpacing='0';
+    c.d.split('\n').forEach((l,li)=>ctx.fillText(l,0,125+li*22));
+    ctx.restore();
+  });
+  ctx.fillStyle='rgba(13,27,62,0.5)';ctx.font=`${12*2}px Inter,sans-serif`;ctx.textAlign='center';
+  ctx.fillText('4 familias de tarjetas · diseñadas para el padre cansado',W/2,H*0.9);
+  ctx.globalAlpha=1;
+}
+
+/* SCENE 3: 15-minute mission */
+function vS3(ctx,W,H,t,fade){
+  ctx.fillStyle='#FDF8F0';ctx.fillRect(0,0,W,H);
+  ctx.globalAlpha=fade;
+  const pulse=1+Math.sin(t*2)*0.012;
+  const cw=360*2,ch=240*2;const cx=W/2,cy=H/2;
+  ctx.save();ctx.translate(cx,cy);ctx.scale(pulse,pulse);
+  ctx.fillStyle='#0D1B3E';ctx.beginPath();ctx.roundRect(-cw/2,-ch/2,cw,ch,24);ctx.fill();
+  ctx.strokeStyle='#C8982A';ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle='#C8982A';ctx.fillRect(-cw/2,-ch/2,cw,6);
+  ctx.font=`${28*2}px serif`;ctx.textAlign='center';ctx.fillText('🎯',0,-80);
+  ctx.fillStyle='rgba(200,152,42,0.7)';ctx.font=`bold ${9*2}px sans-serif`;ctx.letterSpacing='0.15em';
+  ctx.fillText('MISIÓN DEL DÍA',0,-44);
+  ctx.strokeStyle='rgba(200,152,42,0.2)';ctx.lineWidth=1;ctx.letterSpacing='0';
+  ctx.beginPath();ctx.moveTo(-cw/2+30,-28);ctx.lineTo(cw/2-30,-28);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font=`bold ${16*2}px "Playfair Display",serif`;
+  ctx.fillText('"Imita a tu hijo',0,10);ctx.fillText('como su reflejo"',0,50);
+  const prog=Math.min(t/SDUR*1.1,1);
+  ctx.fillStyle='rgba(255,255,255,0.12)';ctx.beginPath();ctx.roundRect(-cw/2+30,80,cw-60,12,6);ctx.fill();
+  ctx.fillStyle='#C8982A';ctx.beginPath();ctx.roundRect(-cw/2+30,80,(cw-60)*prog,12,6);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font=`${9*2}px sans-serif`;
+  ctx.fillText(`${Math.round(prog*15)} / 15 minutos completados`,0,110);
+  ctx.restore();
+  ctx.fillStyle='#0D1B3E';ctx.font=`${12*2}px Inter,sans-serif`;ctx.textAlign='center';
+  ctx.fillText('Una sola misión al día · aplicable en 15 minutos al llegar cansado',W/2,H*0.9);
+  ctx.globalAlpha=1;
+}
+
+/* SCENE 4: Sticker panel */
+function vS4(ctx,W,H,t,fade){
+  ctx.fillStyle='#FFFCF5';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(200,152,42,0.04)';
+  for(let i=0;i<W;i+=22){for(let j=0;j<H;j+=22){ctx.fillRect(i,j,10,10)}}
+  ctx.globalAlpha=fade;
+  const pw=400*2,ph=280*2;const px=(W-pw)/2,py=(H-ph)/2;
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(px,py,pw,ph,24);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.3)';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#0D1B3E';ctx.font=`bold ${14*2}px Inter,sans-serif`;ctx.textAlign='center';
+  ctx.fillText('Panel de progreso semanal',W/2,py+50);
+  ctx.fillStyle='#7A8AAA';ctx.font=`${8*2}px Inter,sans-serif`;
+  ctx.fillText('El niño pega un sticker al completar cada misión de 15 minutos',W/2,py+74);
+  const numDone=Math.min(14,Math.round(t/0.65));
+  const stickers=['🌟','⭐','✨','💫','🌟','⭐','✨','⭐','🌟','⭐','✨','💫','🌟','⭐','','','','','','',''];
+  const cols=7,sw=(pw-80)/cols;
+  stickers.slice(0,21).forEach((s,i)=>{
+    const sx=px+40+( i%cols)*sw,sy=py+100+Math.floor(i/3)*(ph-160)/3;
+    const act=i<numDone;
+    ctx.fillStyle=act?'rgba(200,152,42,0.12)':'rgba(200,152,42,0.03)';
+    ctx.beginPath();ctx.roundRect(sx,sy,sw-8,36,8);ctx.fill();
+    ctx.strokeStyle=act?'rgba(200,152,42,0.4)':'rgba(200,152,42,0.1)';ctx.lineWidth=1.5;ctx.stroke();
+    if(s&&act){const sc2=act&&i===numDone-1?Math.min(t*2,1):1;
+      ctx.save();ctx.translate(sx+sw/2-4,sy+22);ctx.scale(sc2,sc2);
+      ctx.font=`${16*2}px serif`;ctx.textAlign='center';ctx.fillText(s,0,0);ctx.restore();}
+  });
+  const fireAlpha=Math.min(t/1.5,1);
+  ctx.globalAlpha=fade*fireAlpha;
+  ctx.fillStyle='#C8982A';ctx.font=`bold ${11*2}px Inter,sans-serif`;ctx.textAlign='center';
+  ctx.fillText(`🔥 ¡Racha de ${numDone} días consecutivos!`,W/2,py+ph-40);
+  ctx.globalAlpha=fade;
+  ctx.fillStyle='rgba(13,27,62,0.4)';ctx.font=`${11*2}px Inter,sans-serif`;ctx.textAlign='center';
+  ctx.fillText('El niño es el protagonista de la conexión',W/2,H*0.92);
+  ctx.globalAlpha=1;
+}
+
+/* SCENE 5: App companion */
+function vS5(ctx,W,H,t,fade){
+  ctx.fillStyle='#080F1E';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(200,152,42,0.04)';ctx.lineWidth=1;
+  for(let i=0;i<W;i+=50){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke()}
+  ctx.globalAlpha=fade;
+  const pw=210*2,ph=400*2;const px=(W-pw)/2,py=(H-ph)/2;
+  /* phone frame */
+  ctx.fillStyle='#1A1208';ctx.beginPath();ctx.roundRect(px,py,pw,ph,44);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.25)';ctx.lineWidth=3;ctx.stroke();
+  /* notch */
+  ctx.fillStyle='#1A1208';ctx.beginPath();ctx.roundRect(px+pw/2-40,py+8,80,20,10);ctx.fill();
+  /* screen */
+  ctx.fillStyle='#0D1B3E';ctx.beginPath();ctx.roundRect(px+12,py+12,pw-24,ph-24,36);ctx.fill();
+  /* header */
+  ctx.fillStyle='#142254';ctx.beginPath();ctx.roundRect(px+12,py+12,pw-24,130,36);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.35)';ctx.font=`${8*2}px Inter,sans-serif`;ctx.textAlign='left';
+  ctx.fillText('Bienvenido,',px+34,py+58);
+  ctx.fillStyle='#fff';ctx.font=`bold ${12*2}px "Playfair Display",serif`;ctx.fillText('Carlos 👋',px+34,py+84);
+  /* streak badge */
+  ctx.fillStyle='rgba(200,152,42,0.2)';ctx.beginPath();ctx.roundRect(px+34,py+98,pw-68,30,8);ctx.fill();
+  ctx.strokeStyle='rgba(200,152,42,0.4)';ctx.lineWidth=1;ctx.stroke();
+  ctx.font=`${8*2}px sans-serif`;ctx.fillStyle='#C8982A';ctx.fillText('🔥  Racha: 7 días',px+50,py+117);
+  /* mission card */
+  ctx.fillStyle='#C8982A';ctx.beginPath();ctx.roundRect(px+24,py+160,pw-48,100,12);ctx.fill();
+  ctx.fillStyle='rgba(13,27,62,0.3)';ctx.font=`${7*2}px sans-serif`;ctx.fillText('⏱ MISIÓN DE HOY · 15 MIN',px+pw/2,py+184);
+  ctx.fillStyle='#0D1B3E';ctx.font=`bold ${9*2}px "Playfair Display",serif`;
+  ctx.fillText('"Imita a tu hijo',px+pw/2,py+212);ctx.fillText('como su reflejo"',px+pw/2,py+232);
+  const appPrg=Math.min(t/SDUR*1.1,1);
+  ctx.fillStyle='rgba(255,255,255,0.2)';ctx.beginPath();ctx.roundRect(px+34,py+280,pw-68,8,4);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(px+34,py+280,(pw-68)*appPrg,8,4);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font=`${7*2}px sans-serif`;ctx.textAlign='center';
+  ctx.fillText(`${Math.round(appPrg*15)} / 15 min`,px+pw/2,py+308);
+  /* tips */
+  const tips=['Deja el celular en la mesa','Tu hijo no te juzga','No necesitas ser perfecto'];
+  tips.forEach((tip,i)=>{
+    ctx.fillStyle='rgba(255,255,255,0.04)';ctx.beginPath();ctx.roundRect(px+24,py+325+i*44,pw-48,36,8);ctx.fill();
+    ctx.fillStyle='rgba(200,152,42,0.6)';ctx.beginPath();ctx.arc(px+38,py+343+i*44,5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font=`${7*2}px sans-serif`;ctx.textAlign='left';
+    ctx.fillText(tip,px+50,py+347+i*44);
+  });
+  ctx.globalAlpha=fade;
+  ctx.fillStyle='rgba(255,255,255,0.25)';ctx.font=`${12*2}px Inter,sans-serif`;ctx.textAlign='center';
+  ctx.fillText('App companion · apoyo inteligente · funciona offline',W/2,H*0.9);
+  ctx.globalAlpha=1;
+}
+
+/* SCENE 5 (index 5): Closing */
+function vS5_close(ctx,W,H,t,fade){vS0(ctx,W,H,t+5,fade)}
+
+const sceneFns=[vS0,vS1,vS2,vS3,vS4,vS5];
+
+/* Override drawVFrame to use array */
+function drawVFrame(t){
+  const vc=document.getElementById('vcanvas');if(!vc)return;
+  const ctx=vc.getContext('2d');
+  const W=vc.width,H=vc.height;
+  const sc=Math.min(Math.floor(t/SDUR),NTOTAL-1);
+  const st=t-sc*SDUR;
+  const fade=Math.min(st*1.8,1);
+  ctx.globalAlpha=1;
+  sceneFns[sc](ctx,W,H,st,fade);
+}
+
+/* ══ TIMELINE SCROLL ANIMATION ══ */
+const tlObs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('vis'),i*120)});
+},{threshold:0.2});
+document.querySelectorAll('.tl-item').forEach(el=>tlObs.observe(el));
+
+/* Init video on load */
+window.addEventListener('load',()=>{
+  setTimeout(initVideo,300);
+});
+window.addEventListener('resize',()=>{setTimeout(initVideo,100)});
+</script>
+</body>
+</html>
